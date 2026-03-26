@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="2026 한국 벚꽃 가이드 — 개화시기, 축제, 명소, 교통, 체험, 음식, 여행 플래너까지 한눈에">
+  <title>🌸 2026 한국 벚꽃 가이드</title>
+
+  <!-- 폰트: Pretendard (한글) + 감성 세리프 -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== 꽃잎 애니메이션 레이어 ==================== -->
+  <div id="petals-container" aria-hidden="true"></div>
+
+  <!-- ==================== BGM 컨트롤 ==================== -->
+  <button id="bgm-btn" class="bgm-btn" title="배경 음악 재생/정지" aria-label="배경 음악 재생">
+    <span class="bgm-icon">♪</span>
+  </button>
+
+  <!-- ==================== 꽃잎 토글 ==================== -->
+  <button id="petals-toggle" class="petals-toggle" title="꽃잎 애니메이션 켜기/끄기" aria-label="꽃잎 애니메이션 끄기">
+    <span>🌸</span>
+  </button>
+
+  <!-- ==================== 네비게이션 ==================== -->
+  <nav id="main-nav" class="main-nav" role="navigation" aria-label="메인 내비게이션">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo" aria-label="홈으로 이동">🌸 벚꽃가이드</a>
+      <button id="nav-toggle" class="nav-hamburger" aria-label="메뉴 열기" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="nav-menu" class="nav-menu">
+        <li><a href="#home" class="nav-link active">홈</a></li>
+        <li><a href="#bloom" class="nav-link">개화시기</a></li>
+        <li><a href="#festival" class="nav-link">축제</a></li>
+        <li><a href="#spots" class="nav-link">명소</a></li>
+        <li><a href="#experience" class="nav-link">체험</a></li>
+        <li><a href="#food" class="nav-link">음식</a></li>
+        <li><a href="#planner" class="nav-link">플래너</a></li>
+        <li><a href="#diary" class="nav-link">봄 일기</a></li>
+        <li><a href="#favorites" class="nav-link">즐겨찾기</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ==================== 히어로 섹션 ==================== -->
+  <header id="home" class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-sub">KOREA CHERRY BLOSSOM GUIDE</p>
+      <h1 class="hero-title">2026<br><span>한국 벚꽃 가이드</span></h1>
+      <p class="hero-desc">올해도 어김없이 찾아온 봄.<br>벚꽃이 피는 순간을 놓치지 마세요.</p>
+      <div class="hero-badges">
+        <span class="hero-badge">🗓️ 개화시기</span>
+        <span class="hero-badge">🎪 축제</span>
+        <span class="hero-badge">📍 명소</span>
+        <span class="hero-badge">🚗 교통</span>
+        <span class="hero-badge">📝 플래너</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#bloom" class="btn btn-primary">개화시기 확인하기</a>
+        <a href="#planner" class="btn btn-secondary">여행 계획 세우기</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <span>아래로 스크롤</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </header>
+
+  <!-- ==================== 오늘의 추천 ==================== -->
+  <section id="today-recommend" class="section">
+    <div class="container">
+      <h2 class="section-title"><span class="title-deco">🌸</span> 오늘 기준 추천</h2>
+      <p class="section-subtitle">오늘 날짜 기준으로 벚꽃을 즐기기 좋은 지역을 추천합니다</p>
+      <div id="today-cards" class="card-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 지역별 개화시기 ==================== -->
+  <section id="bloom" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title"><span class="title-deco">🗓️</span> 지역별 개화시기</h2>
+      <p class="section-subtitle">2026년 벚꽃 개화 예상일 (기상청 과거 평균 기반 · 날씨에 따라 변동 가능)</p>
+
+      <!-- 검색 / 필터 -->
+      <div class="filter-bar">
+        <input type="text" id="bloom-search" class="filter-input" placeholder="지역명으로 검색..." aria-label="지역 검색">
+        <select id="bloom-status-filter" class="filter-select" aria-label="상태 필터">
+          <option value="all">전체 보기</option>
+          <option value="before">개화 전</option>
+          <option value="blooming">개화 중</option>
+          <option value="full">만개</option>
+          <option value="ending">막바지</option>
+          <option value="ended">종료</option>
+        </select>
+      </div>
+
+      <div id="bloom-cards" class="card-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 벚꽃 축제 ==================== -->
+  <section id="festival" class="section">
+    <div class="container">
+      <h2 class="section-title"><span class="title-deco">🎪</span> 2026 벚꽃 축제</h2>
+      <p class="section-subtitle">전국 주요 벚꽃 축제 일정 (예상 · 공식 일정은 각 지자체 발표를 확인하세요)</p>
+
+      <div class="filter-bar">
+        <input type="text" id="festival-search" class="filter-input" placeholder="축제명 또는 지역 검색..." aria-label="축제 검색">
+        <select id="festival-region-filter" class="filter-select" aria-label="지역 필터">
+          <option value="all">전체 지역</option>
+        </select>
+      </div>
+
+      <div id="festival-cards" class="card-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 벚꽃 명소 ==================== -->
+  <section id="spots" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title"><span class="title-deco">📍</span> 벚꽃 명소</h2>
+      <p class="section-subtitle">대표 명소부터 숨은 명소까지, 교통 정보와 사진 팁도 함께</p>
+
+      <div class="filter-bar">
+        <input type="text" id="spots-search" class="filter-input" placeholder="명소명 또는 지역 검색..." aria-label="명소 검색">
+        <select id="spots-category-filter" class="filter-select" aria-label="카테고리 필터">
+          <option value="all">전체</option>
+          <option value="대표 명소">대표 명소</option>
+          <option value="숨은 명소">숨은 명소</option>
+          <option value="조용한 명소">조용한 명소</option>
+        </select>
+      </div>
+
+      <div id="spots-cards" class="card-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 체험 추천 ==================== -->
+  <section id="experience" class="section">
+    <div class="container">
+      <h2 class="section-title"><span class="title-deco">✨</span> 벚꽃 체험 추천</h2>
+      <p class="section-subtitle">벚꽃과 함께 즐길 수 있는 특별한 체험들</p>
+      <div id="experience-cards" class="card-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 음식 추천 ==================== -->
+  <section id="food" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title"><span class="title-deco">🍽️</span> 봄 음식 추천</h2>
+      <p class="section-subtitle">벚꽃 여행에 빠질 수 없는 제철 음식과 디저트</p>
+      <div id="food-cards" class="card-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 여행 플래너 ==================== -->
+  <section id="planner" class="section">
+    <div class="container">
+      <h2 class="section-title"><span class="title-deco">🗺️</span> 여행 플래너</h2>
+      <p class="section-subtitle">날짜를 선택하면 그 시기에 벚꽃을 즐기기 좋은 지역을 추천해 드립니다</p>
+
+      <div class="planner-controls">
+        <label for="planner-date" class="planner-label">여행 날짜 선택</label>
+        <input type="date" id="planner-date" class="planner-date-input" min="2026-03-15" max="2026-04-25">
+        <button id="planner-btn" class="btn btn-primary">추천받기</button>
+      </div>
+
+      <div id="planner-results" class="card-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 봄 일기 ==================== -->
+  <section id="diary" class="section section-alt">
+    <div class="container">
+      <h2 class="section-title"><span class="title-deco">📔</span> 봄 일기 · 벚꽃 일지</h2>
+      <p class="section-subtitle">벚꽃과 함께한 순간을 기록하세요 (브라우저에 저장됩니다)</p>
+
+      <div class="diary-form">
+        <div class="diary-form-row">
+          <div class="diary-field">
+            <label for="diary-date">날짜</label>
+            <input type="date" id="diary-date">
+          </div>
+          <div class="diary-field">
+            <label for="diary-region">장소</label>
+            <input type="text" id="diary-region" placeholder="예: 여의도, 진해...">
+          </div>
+          <div class="diary-field">
+            <label for="diary-mood">기분</label>
+            <select id="diary-mood">
+              <option value="🌸">🌸 설렘</option>
+              <option value="😊">😊 행복</option>
+              <option value="😌">😌 평온</option>
+              <option value="🥰">🥰 감동</option>
+              <option value="📸">📸 추억</option>
+              <option value="🌧️">🌧️ 아쉬움</option>
+            </select>
+          </div>
+        </div>
+        <div class="diary-field">
+          <label for="diary-text">내용</label>
+          <textarea id="diary-text" rows="4" placeholder="오늘의 벚꽃 이야기를 적어보세요..."></textarea>
+        </div>
+        <button id="diary-save-btn" class="btn btn-primary">일기 저장</button>
+      </div>
+
+      <div id="diary-entries" class="diary-entries"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 즐겨찾기 ==================== -->
+  <section id="favorites" class="section">
+    <div class="container">
+      <h2 class="section-title"><span class="title-deco">⭐</span> 즐겨찾기</h2>
+      <p class="section-subtitle">관심 있는 명소와 축제를 모아보세요</p>
+      <div id="favorites-list" class="card-grid"></div>
+      <p id="favorites-empty" class="empty-msg" style="display:none;">아직 즐겨찾기한 항목이 없습니다.<br>명소나 축제 카드의 ⭐ 버튼을 눌러 추가해보세요!</p>
+    </div>
+  </section>
+
+  <!-- ==================== 출처 / 안내 ==================== -->
+  <footer id="source" class="footer-section">
+    <div class="container">
+      <h2 class="section-title"><span class="title-deco">ℹ️</span> 안내 및 출처</h2>
+      <div class="footer-info">
+        <div class="footer-card">
+          <h3>📌 데이터 안내</h3>
+          <p>이 사이트의 개화 예상일은 <strong>기상청 과거 평균치</strong>를 기반으로 한 예상 정보이며, 실제 개화일은 해당 연도 기후에 따라 달라질 수 있습니다.</p>
+          <p>축제 일정은 각 <strong>지자체 공식 발표 전 예상치</strong>이므로, 방문 전 반드시 공식 사이트를 확인해 주세요.</p>
+        </div>
+        <div class="footer-card">
+          <h3>🔗 참고 출처</h3>
+          <ul class="footer-sources">
+            <li>기상청 (weather.go.kr)</li>
+            <li>한국관광공사 (visitkorea.or.kr)</li>
+            <li>각 지자체 관광 포털</li>
+          </ul>
+        </div>
+        <div class="footer-card">
+          <h3>📅 업데이트</h3>
+          <p>마지막 업데이트: <strong>2026년 2월 1일</strong></p>
+          <p>※ 이 사이트는 샘플/프로토타입 목적으로 제작되었으며, 상업적 목적이 아닙니다.</p>
+        </div>
+      </div>
+
+      <div class="footer-notice">
+        <p>⚠️ <strong>날씨에 따라 개화·만개 시기는 변동될 수 있습니다.</strong> 여행 전 최신 정보를 꼭 확인하세요.</p>
+      </div>
+
+      <div class="footer-bottom">
+        <p>🌸 2026 한국 벚꽃 가이드 · 봄을 만끽하는 여행의 시작</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 모달 (상세 정보) ==================== -->
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-content">
+      <button id="modal-close" class="modal-close" aria-label="닫기">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 데이터 파일 로드 -->
+  <script src="data/bloomData.js"></script>
+  <script src="data/festivalData.js"></script>
+  <script src="data/spotsData.js"></script>
+  <script src="data/experienceData.js"></script>
+  <script src="data/foodData.js"></script>
+
+  <!-- 메인 스크립트 -->
+  <script src="script.js"></script>
+</body>
+</html>
